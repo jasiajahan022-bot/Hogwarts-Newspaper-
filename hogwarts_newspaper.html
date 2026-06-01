@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Howler — Hogwarts Election 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1008;
+    --ink-light: #3b2a1a;
+    --paper: #f5eedc;
+    --paper-aged: #ede0c4;
+    --paper-dark: #d9c9a8;
+    --red-ink: #8b1a1a;
+    --blue-ink: #1a3060;
+    --rule: #7a6848;
+  }
+
+  body {
+    background: #b0a080;
+    font-family: 'Kalam', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 30px 10px 60px;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, #9a8060 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, #c0aa80 0%, transparent 60%);
+  }
+
+  /* ── NEWSPAPER PAGE ── */
+  .page {
+    width: 860px;
+    max-width: 98vw;
+    background: var(--paper);
+    position: relative;
+    padding: 0;
+    box-shadow:
+      2px 2px 0 #c0aa80,
+      4px 4px 0 #a09070,
+      6px 6px 12px rgba(0,0,0,0.4),
+      0 0 40px rgba(0,0,0,0.2);
+    border: 1px solid var(--paper-dark);
+    overflow: hidden;
+  }
+
+  /* Paper texture overlay */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 50;
+    mix-blend-mode: multiply;
+  }
+
+  /* Fold lines */
+  .page::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.06) 20%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.06) 80%, transparent);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 12px 20px 10px;
+    position: relative;
+    background: linear-gradient(180deg, #eee5c8 0%, var(--paper) 100%);
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    color: var(--ink-light);
+    margin-bottom: 6px;
+  }
+
+  .masthead-top .date-info {
+    line-height: 1.6;
+  }
+
+  .masthead-top .price-info {
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .paper-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 64px;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+  }
+
+  .masthead-tagline {
+    text-align: center;
+    font-family: 'Special Elite', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-light);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .masthead-rule {
+    border: none;
+    border-top: 1px solid var(--ink);
+    margin: 8px 0 2px;
+  }
+
+  .masthead-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    color: var(--ink-light);
+  }
+
+  /* ── BANNER HEADLINE ── */
+  .banner-headline {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 8px 20px;
+    font-family: 'Special Elite', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── PAGE BODY ── */
+  .page-body {
+    padding: 16px 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .col-divider {
+    position: absolute;
+    top: 16px; bottom: 20px;
+    width: 1px;
+    background: repeating-linear-gradient(to bottom, var(--rule) 0, var(--rule) 4px, transparent 4px, transparent 8px);
+  }
+
+  /* ── HEADLINES & TEXT ── */
+  .main-story {
+    grid-column: 1 / -1;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .main-headline {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 36px;
+    color: var(--ink);
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .sub-headline {
+    font-family: 'Special Elite', serif;
+    font-size: 13px;
+    text-align: center;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .byline {
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    text-align: center;
+    color: var(--ink-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .lead-text {
+    font-family: 'Kalam', cursive;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.75;
+    text-align: justify;
+    columns: 2;
+    column-gap: 24px;
+    column-rule: 1px dashed var(--rule);
+  }
+
+  /* ── COLUMNS ── */
+  .col {
+    padding: 0 14px;
+  }
+  .col:first-child { padding-left: 0; }
+  .col:last-child { padding-right: 0; }
+
+  .col-headline {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+  }
+
+  .col-subhead {
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    color: var(--red-ink);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .col-text {
+    font-family: 'Kalam', cursive;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  /* ── QUOTE BOXES ── */
+  .quote-box {
+    background: var(--paper-aged);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--ink);
+    padding: 10px 12px;
+    margin: 12px 0;
+    position: relative;
+  }
+
+  .quote-box::before {
+    content: '\201C';
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 48px;
+    color: var(--ink);
+    opacity: 0.15;
+    position: absolute;
+    top: -8px; left: 6px;
+    line-height: 1;
+  }
+
+  .quote-box p {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.65;
+    font-style: italic;
+    padding-left: 16px;
+    text-align: left;
+  }
+
+  .quote-attr {
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    color: var(--ink-light);
+    text-align: right;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* ── ANNOTATION / SCRIBBLE ── */
+  .scribble {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: var(--red-ink);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin: 4px 0;
+  }
+
+  .scribble-blue {
+    color: var(--blue-ink);
+    transform: rotate(1.5deg);
+    font-family: 'Caveat', cursive;
+    font-size: 12px;
+    display: inline-block;
+  }
+
+  /* ── BREAKING NEWS BOX ── */
+  .breaking-box {
+    grid-column: 1 / -1;
+    border: 3px double var(--ink);
+    padding: 10px 16px;
+    margin-top: 14px;
+    background: linear-gradient(135deg, #f0e8d0 0%, var(--paper-aged) 100%);
+    position: relative;
+  }
+
+  .breaking-box::before {
+    content: '⚡ BREAKING';
+    font-family: 'Special Elite', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 2px 8px;
+    position: absolute;
+    top: -10px; left: 16px;
+  }
+
+  .breaking-headline {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .breaking-text {
+    font-family: 'Kalam', cursive;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── ILLUSTRATION PLACEHOLDER ── */
+  .illustration {
+    border: 1px solid var(--rule);
+    background: var(--paper-aged);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .illustration .caption {
+    font-family: 'Special Elite', serif;
+    font-size: 9px;
+    color: var(--ink-light);
+    text-align: center;
+    padding: 4px 8px;
+    letter-spacing: 1px;
+    font-style: italic;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+  }
+
+  /* ── WAND DIVIDER ── */
+  .wand-divider {
+    text-align: center;
+    font-size: 14px;
+    color: var(--rule);
+    margin: 8px 0;
+    letter-spacing: 4px;
+  }
+
+  /* ── PAGE NUMBER ── */
+  .page-footer {
+    border-top: 2px solid var(--ink);
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Special Elite', serif;
+    font-size: 10px;
+    color: var(--ink-light);
+    background: linear-gradient(0deg, var(--paper-aged) 0%, var(--paper) 100%);
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 8px 0;
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  .pull-quote p {
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* ── STAINS & CHARACTER ── */
+  .ink-stain {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(26,16,8,0.06);
+    pointer-events: none;
+    filter: blur(2px);
+  }
+
+  .coffee-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(139,90,43,0.12);
+    pointer-events: none;
+  }
+
+  /* Page 2 specific */
+  .page2 .page-body {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .spider-art {
+    font-size: 40px;
+    text-align: center;
+    padding: 10px;
+    opacity: 0.7;
+  }
+
+  .stamp {
+    position: absolute;
+    border: 3px solid var(--red-ink);
+    color: var(--red-ink);
+    font-family: 'Special Elite', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 8px;
+    transform: rotate(-12deg);
+    opacity: 0.55;
+    text-transform: uppercase;
+  }
+
+  .verdict-stamp {
+    position: absolute;
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 26px;
+    color: var(--red-ink);
+    opacity: 0.18;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+
+  .doodle {
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    color: var(--blue-ink);
+    opacity: 0.7;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* Cramped margin notes */
+  .margin-note {
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    color: var(--red-ink);
+    transform: rotate(90deg);
+    position: absolute;
+    right: 4px;
+    white-space: nowrap;
+    opacity: 0.65;
+  }
+
+  @media (max-width: 880px) {
+    .paper-title { font-size: 42px; }
+    .main-headline { font-size: 26px; }
+    .lead-text { columns: 1; }
+    .page-body { grid-template-columns: 1fr; }
+    .col-divider { display: none; }
+    .col { padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+    .page2 .page-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ PAGE 1 -->
+<div class="page" id="page1">
+
+  <!-- Decorative stains -->
+  <div class="ink-stain" style="width:60px;height:40px;top:80px;right:40px;transform:rotate(20deg)"></div>
+  <div class="ink-stain" style="width:30px;height:25px;top:200px;left:120px;transform:rotate(-10deg)"></div>
+  <div class="coffee-ring" style="width:80px;height:80px;bottom:180px;right:60px"></div>
+  <div class="coffee-ring" style="width:50px;height:50px;bottom:176px;right:56px"></div>
+
+  <!-- Margin note -->
+  <div class="margin-note" style="top:300px">এটা পড়লে সত্যিই মাথা ঘুরবে!</div>
+
+  <!-- Doodle -->
+  <div class="doodle" style="bottom:100px;left:18px;transform:rotate(-5deg)">← সত্যি ঘটনা!</div>
+
+  <!-- ── MASTHEAD ── -->
+  <div class="masthead">
+    <div class="masthead-top">
+      <div class="date-info">
+        VOL. MCCXXVI &nbsp;·&nbsp; No. 47<br>
+        <span style="font-size:9px;opacity:0.7">EST. 993 A.D. — জাদুকর গ্যাজেট ভাটি, হগওয়ার্টস</span>
+      </div>
+      <div style="text-align:center;flex:1">
+        <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red-ink);font-style:italic">"All the News That's Fit to Bewitch"</div>
+      </div>
+      <div class="price-info">
+        সোমবার, ১ জুন ২০২৬<br>
+        <span style="font-size:9px;opacity:0.7">মূল্য: ৩ নাট &amp; ২ সিকল</span>
+      </div>
+    </div>
+
+    <div class="paper-title">The Daily Howler</div>
+    <div class="masthead-tagline">Special Election Issue — হগওয়ার্টস নির্বাচন বিশেষ সংখ্যা ২০২৬</div>
+    <hr class="masthead-rule">
+    <div class="masthead-bottom">
+      <span>কুদাব্রো সংস্করণ</span>
+      <span>★ পুরস্কারজয়ী অনুসন্ধানী সাংবাদিকতা ★</span>
+      <span>গ্রিফিন্ডর টাওয়ার থেকে প্রকাশিত</span>
+    </div>
+  </div>
+
+  <div class="banner-headline">⚡ নির্বাচনী মহারণ: গোল্ডেন ট্রিও নামলো মাঠে — কিন্তু মাঠ ছাড়লো লেজ গুটিয়ে ⚡</div>
+
+  <!-- ── PAGE BODY ── -->
+  <div class="page-body">
+    <div class="col-divider" style="left: calc(33.33% + 14px)"></div>
+    <div class="col-divider" style="left: calc(66.66% + 14px)"></div>
+
+    <!-- MAIN STORY spans all 3 cols -->
+    <div class="main-story">
+      <div style="text-align:center;margin-bottom:8px">
+        <span style="font-family:'Special Elite',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:2px 10px">সম্পূর্ণ রিপোর্ট</span>
+      </div>
+      <div class="main-headline">গোল্ডেন ট্রিওর মহাবিপর্যয়!</div>
+      <div class="sub-headline">হ্যারি মাথা নামালো, হারমায়োনি বই বন্ধ করলো, রন চিৎকার দিলো মাকড়সা দেখে</div>
+      <div class="byline">By Our Senior Correspondent · ক্যাম্পাস ব্যুরো, হগওয়ার্টস মাঠ</div>
+
+      <div class="lead-text">
+        আজ হগওয়ার্টসের মাঠে বছরের সবচেয়ে আলোচিত রাজনৈতিক মহানাটক সংঘটিত হলো। <strong>#কহেন_কালজয়ী_ক্যারেক্টর_নির্বাচন</strong> শীর্ষক এই ইভেন্টে গোল্ডেন ট্রিও একসাথে মঞ্চে উঠলেন নির্বাচনী ইশতেহার ঘোষণা করতে। কিন্তু সভার প্রতিটি মুহূর্ত পরিণত হলো অবিস্মরণীয় বিশৃঙ্খলায়। আমাদের সংবাদদাতা পুরো দৃশ্য সরাসরি উপস্থিত থেকে প্রত্যক্ষ করেছেন এবং মাঠের উত্তাপ পাঠকদের কাছে পৌঁছে দিচ্ছেন এই বিশেষ সংখ্যায়।
+        <span class="scribble"> ← এইটা দেইখেন!</span>
+      </div>
+    </div>
+
+    <!-- COL 1: HARRY -->
+    <div class="col">
+      <div class="col-subhead">🦁 প্রথম প্রার্থী</div>
+      <div class="col-headline">হ্যারির পতন: সাহসী বক্তৃতা, কিন্তু কুদাব্রোর যুক্তিতে ধরাশায়ী!</div>
+
+      <div class="col-text">
+        মঞ্চে উঠে হ্যারি গম্ভীর কণ্ঠে বললেন "সাহস মানে ভয় না থাকা নয়, সাহস মানে ভয় থাকা সত্ত্বেও এগিয়ে যাওয়া।" মুহূর্তেই মাঠে করতালির ঝড়।
+      </div>
+
+      <div class="quote-box">
+        <p>"সেকেন্ড ইয়ারে উড়ন্ত গাড়ি চুরি, ফিফথ ইয়ারে স্বপ্নের ফাঁদে পা দিয়ে সিরিয়াসকে মৃত্যুর মুখে ঠেলা — এবং সাত বছরে একটাই জাদু: 'এক্সপেলিয়ারমাস'!"</p>
+        <div class="quote-attr">— কুদাব্রো, মাঠের কোণ থেকে</div>
+      </div>
+
+      <div class="col-text">
+        মাঠে হাসির রোল পড়ে যায়। হ্যারি লজ্জায় মাথা নিচু করে মঞ্চ ছাড়েন। বিশেষ সূত্রে জানা গেছে, মঞ্চ থেকে নামার পর তিনি তার পুরনো জাদুর কাঠি মাটিতে ছুড়ে মারেন।
+      </div>
+
+      <div class="pull-quote">
+        <p>"ভলডেমর্টের বিরুদ্ধে হাতের লাঠি কেড়ে নেওয়ার বাচ্চা জাদু?"</p>
+      </div>
+
+      <div style="font-family:'Caveat',cursive;font-size:11px;color:var(--red-ink);transform:rotate(-1.5deg);display:inline-block;margin-top:6px">✗ কেউ ভোট দেবে না এখন!</div>
+    </div>
+
+    <!-- COL 2: HERMIONE -->
+    <div class="col">
+      <div class="col-subhead">📚 দ্বিতীয় প্রার্থী</div>
+      <div class="col-headline">হারমায়োনির ৪৩৭ পৃষ্ঠার পরিকল্পনা: ৫ মিনিটে মাঠ ঘুম!</div>
+
+      <div class="col-text">
+        হারমায়োনি গ্রেঞ্জার মঞ্চে উঠলেন বিশাল বই হাতে। "অধ্যায় ১.১ থেকে শুরু করি" বলতেই মাঠের অর্ধেক দর্শক তন্দ্রায় আচ্ছন্ন।
+      </div>
+
+      <div class="illustration" style="height:80px">
+        <div style="font-size:36px;padding:10px">📖💤</div>
+        <div class="caption">হারমায়োনির বক্তৃতায় ঘুমন্ত ছাত্রছাত্রী · স্কেচ: আমাদের শিল্পী</div>
+      </div>
+
+      <div class="quote-box">
+        <p>"বিপদের সময় তো এই হ্যারির বুকের পাটাই লাগে! হারমিওন জিতলে আপনাদের সকাল-বিকাল এসাইনমেন্টের নিচে চাপা দিয়ে মারবে।"</p>
+        <div class="quote-attr">— কুদাব্রো</div>
+      </div>
+
+      <div class="wand-divider">— ✦ —</div>
+
+      <div class="col-text">
+        দশ মিনিটের মাথায় মাঠ ছাড়তে শুরু করে ছাত্ররা। হারমায়োনি রাগে বই বন্ধ করে মঞ্চ ত্যাগ করেন বলে প্রত্যক্ষদর্শীরা জানিয়েছেন।
+      </div>
+
+      <div style="margin-top:10px;font-family:'Caveat',cursive;font-size:12px;color:var(--blue-ink);transform:rotate(2deg);display:inline-block">
+        নোট: লাইব্রেরি কি নির্বাচনে জয় দেয়? 🤔
+      </div>
+    </div>
+
+    <!-- COL 3: RON -->
+    <div class="col">
+      <div class="col-subhead">🍗 তৃতীয় প্রার্থী</div>
+      <div class="col-headline">রনের বক্তৃতা থামলো খাবারের টেবিলে চোখ পড়তেই!</div>
+
+      <div class="col-text">
+        রন উইজলি আত্মবিশ্বাসী ভঙ্গিতে মঞ্চে উঠলেন। "আমার প্রথম প্রতিশ্রুতি হলো—" বলেই থামলেন। চোখ গেল খাবারের টেবিলে।
+      </div>
+
+      <div class="quote-box">
+        <p>"তোমার পুরো ৭ বছরের হগওয়ার্টস লাইফের মূল মন্ত্র: কোনো খাটুনি ছাড়া পার পাওয়া আর কোথায় ভালো খাবার পাওয়া যায়!"</p>
+        <div class="quote-attr">— কুদাব্রো</div>
+      </div>
+
+      <div class="col-text">
+        ফোর্থ ইয়ারে বন্ধুর বিপদে হিংসায় জ্বলে ওঠা, সেভেন্থ ইয়ারে যুদ্ধের মাঝে দল ছেড়ে পালানো এবং সেলোটেপ দিয়ে ভাঙা কাঠি ব্যবহার করে মুখ দিয়ে শামুক বমি করার কাহিনী মাঠে ছড়িয়ে পড়ে।
+      </div>
+
+      <div class="pull-quote">
+        <p>"উইজার্ডিং ওয়ার্ল্ডের সবচেয়ে বড় ঘ্যানঘ্যানে বন্ধু!"</p>
+      </div>
+
+      <div style="font-family:'Caveat',cursive;font-size:11.5px;color:var(--red-ink);transform:rotate(-1deg);display:inline-block;margin-top:8px">
+        🍗 চিকেন লেগ পিস > রাজনীতি
+      </div>
+    </div>
+
+    <!-- BREAKING BOX -->
+    <div class="breaking-box">
+      <div class="breaking-headline">মাকড়সা দেখে রনের আর্তচিৎকার: নির্বাচনী সভা মুহূর্তে পরিণত বিশৃঙ্খলায়!</div>
+      <div class="breaking-text">
+        মঞ্চের পাশে একটি ছোট্ট মাকড়সা দৃশ্যমান হতেই গ্রিফিন্ডর হাউজের এই সিংহহৃদয় যোদ্ধা যাবতীয় রাজনৈতিক শিষ্টাচার বিসর্জন দিয়ে চিৎকার দিয়ে ওঠেন: <strong>"মাকড়সা!!!"</strong> — কুদাব্রোর তাৎক্ষণিক প্রতিক্রিয়া: <em>"তুমি গ্রিফিন্ডরে, যার প্রতীক সিংহ — আর একটা পুঁচকে মাকড়সায় তুমি অজ্ঞান হয়ে যাচ্ছ যেন ভলডেমর্ট নিজে এসেছে!"</em> &nbsp;
+        <span class="scribble-blue">চিৎকার শোনা গেছে আজকাবান পর্যন্ত।</span>
+      </div>
+    </div>
+
+  </div><!-- end page-body -->
+
+  <div class="page-footer">
+    <span>The Daily Howler · জুন ১, ২০২৬</span>
+    <span style="font-family:'UnifrakturMaguntia',cursive;font-size:16px">❧ পৃষ্ঠা ১ ❧</span>
+    <span>পরবর্তী পৃষ্ঠায় দেখুন: রনের মাকড়সা-কাণ্ড সম্পূর্ণ বিবরণ →</span>
+  </div>
+
+  <!-- Stamp -->
+  <div class="stamp" style="bottom:60px;right:30px">অবিশ্বাস্য কিন্তু সত্য</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ PAGE 2 -->
+<div class="page page2" id="page2">
+
+  <!-- Stains page 2 -->
+  <div class="ink-stain" style="width:45px;height:35px;top:120px;left:50px;transform:rotate(-15deg)"></div>
+  <div class="coffee-ring" style="width:65px;height:65px;top:400px;left:30px"></div>
+  <div class="coffee-ring" style="width:62px;height:62px;top:403px;left:33px"></div>
+  <div class="ink-stain" style="width:20px;height:15px;bottom:200px;right:80px"></div>
+  <div class="doodle" style="top:280px;right:12px;transform:rotate(90deg)">সত্যিই কুদাব্রো বাঁচাও!</div>
+  <div class="verdict-stamp" style="bottom:200px;right:50px;font-size:40px">নির্বাচন বাতিল?</div>
+
+  <!-- Masthead page 2 -->
+  <div class="masthead">
+    <div class="masthead-top">
+      <div class="date-info">
+        <em style="font-family:'Caveat',cursive;font-size:13px">(চলমান কভারেজ)</em>
+      </div>
+      <div style="flex:1;text-align:center">
+        <span style="font-family:'UnifrakturMaguntia',cursive;font-size:32px">The Daily Howler</span>
+      </div>
+      <div class="price-info" style="font-family:'Special Elite',serif;font-size:10px">পৃষ্ঠা ২ · নির্বাচন বিশেষ</div>
+    </div>
+    <hr class="masthead-rule" style="margin-top:4px">
+    <div class="masthead-bottom">
+      <span style="font-family:'Caveat',cursive;font-size:13px;color:var(--red-ink)">← আগের পৃষ্ঠা থেকে চলছে</span>
+      <span>★ মাকড়সা স্পেশাল ★</span>
+      <span>সর্বশেষ আপডেট: ১ জুন ২০২৬</span>
+    </div>
+  </div>
+
+  <div class="banner-headline">🕷️ মাকড়সা-কাণ্ড: গ্রিফিন্ডরের সিংহহৃদয় যোদ্ধার অবিস্মরণীয় পতন 🕷️</div>
+
+  <div class="page-body" style="grid-template-columns: 3fr 2fr; gap: 0;">
+    <div class="col-divider" style="left: calc(60% + 14px)"></div>
+
+    <!-- LEFT BIG COLUMN -->
+    <div class="col" style="padding-left:0">
+
+      <div class="col-subhead">🕷️ মহা-ঘটনার সম্পূর্ণ বিবরণ</div>
+      <div class="col-headline" style="font-size:26px">রনের মাকড়সা-ভীতি: গ্রিফিন্ডরের কলঙ্ক নাকি মানবিক দুর্বলতা?</div>
+
+      <div class="col-text" style="columns:2;column-gap:20px;column-rule:1px dashed var(--rule);">
+        সভার চরম মুহূর্তে মঞ্চের পাশে একটি নিরীহ মাকড়সা আবির্ভূত হওয়ার সাথে সাথে রন উইজলি সমস্ত রাজনৈতিক পরিচয় ভুলে গেলেন। পুরো সভা থমকে গেল। কুদাব্রো তৎক্ষণাৎ চেয়ারের ওপর উঠে পুরো মাঠ কাঁপিয়ে বললেন—
+      </div>
+
+      <div class="quote-box" style="margin-top:12px">
+        <p>"তুমি নিজে আছো গ্রিফিন্ডর হাউজে, যার প্রতীক হলো সিংহ! আর তুমি একটা পুঁচকে মাকড়সা দেখলে এমনভাবে চিক্কার দিয়ে অজ্ঞান হয়ে যাও যেন ভলডেমর্ট নিজে এসে তোমার সামনে দাঁড়িয়েছে! 'ফলো দ্য স্পাইডার্স' শুনে ডার্ক ফরেস্টে গিয়ে যেভাবে ভয়ে তোমার মুখটা শুকিয়ে আমসি হয়ে গিয়েছিল, সেটা মনে পড়লে এখনও হাসি পায়।"</p>
+        <div class="quote-attr">— কুদাব্রো, চেয়ারের ওপর দাঁড়িয়ে</div>
+      </div>
+
+      <div class="col-text" style="margin-top:10px">
+        প্রত্যক্ষদর্শীরা জানান, রনের চিৎকারে দূরে কুইডিচ মাঠেও খেলা মুহূর্তের জন্য থেমে গিয়েছিল। হ্যাগ্রিডের কুঁড়েঘর থেকে তিনি বের হয়ে জিজ্ঞেস করলেন "কী হয়েছে?" — শুনে হতাশ হয়ে ফিরে গেলেন।
+      </div>
+
+      <div class="wand-divider" style="margin:10px 0">— ✦ ✦ ✦ —</div>
+
+      <div class="col-subhead" style="margin-top:0">📊 নির্বাচনের চূড়ান্ত ফলাফল বিশ্লেষণ</div>
+      <div style="font-family:'UnifrakturMaguntia',cursive;font-size:20px;color:var(--ink);margin-bottom:8px">নির্বাচন কি সফল? নাকি সম্পূর্ণ বিপর্যয়?</div>
+
+      <div class="col-text">
+        আমাদের বিশেষ প্রতিনিধি দলের রিপোর্ট অনুযায়ী, এই নির্বাচনী সভায় তিনজন প্রার্থীই ভিন্ন ভিন্ন কারণে ব্যর্থ হয়েছেন। হ্যারি তার হিরো কমপ্লেক্স ও সীমিত জাদুর কারণে, হারমায়োনি তার অতিরিক্ত পুঁথিগত পদ্ধতির কারণে, এবং রন তার খাদ্যপ্রেম ও মাকড়সা-আতঙ্কের কারণে।
+      </div>
+
+      <div style="background:var(--paper-aged);border:1px solid var(--rule);padding:10px;margin:12px 0;position:relative">
+        <div style="font-family:'Special Elite',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;border-bottom:1px solid var(--rule);padding-bottom:4px">জনমত জরিপ · ডেইলি হাউলার</div>
+        <div style="font-family:'Kalam',cursive;font-size:12px;line-height:2;color:var(--ink)">
+          হ্যারি পটার &nbsp;· · · · · · · · · &nbsp;<strong>১৮%</strong> <span style="font-size:10px;color:var(--red-ink)">(মাথা নামানোর পর)</span><br>
+          হারমায়োনি গ্রেঞ্জার &nbsp;· · · · &nbsp;<strong>২৩%</strong> <span style="font-size:10px;color:var(--red-ink)">(ঘুমন্ত ভোটার বাদ)</span><br>
+          রন উইজলি &nbsp;· · · · · · · · · · &nbsp;<strong>৭%</strong> <span style="font-size:10px;color:var(--red-ink)">(মাকড়সার পরে)</span><br>
+          কুদাব্রো (অনানুষ্ঠানিক) &nbsp;&nbsp;<strong>৫২%</strong> <span style="font-size:10px;color:var(--blue-ink)">📈</span>
+        </div>
+        <div style="font-family:'Caveat',cursive;font-size:10px;color:var(--ink-light);font-style:italic;margin-top:4px">*জরিপ পদ্ধতি: মাঠে উপস্থিত ছাত্রছাত্রীদের হাত তোলা</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: sidebar -->
+    <div class="col" style="padding-right:0">
+
+      <div class="spider-art">🕷️</div>
+
+      <div style="border:2px solid var(--ink);padding:10px;margin-bottom:14px;background:var(--paper-aged)">
+        <div style="font-family:'UnifrakturMaguntia',cursive;font-size:18px;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:8px">কুদাব্রোর সেরা উক্তি</div>
+        <div style="font-family:'Caveat',cursive;font-size:12px;color:var(--ink);line-height:1.7;font-style:italic;border-bottom:1px dashed var(--rule);padding-bottom:8px;margin-bottom:8px">
+          "হারমিওন জিতলে আপনাদের সকাল-বিকাল এসাইনমেন্টের নিচে চাপা দিয়ে মারবে।"
+        </div>
+        <div style="font-family:'Caveat',cursive;font-size:12px;color:var(--ink);line-height:1.7;font-style:italic;border-bottom:1px dashed var(--rule);padding-bottom:8px;margin-bottom:8px">
+          "চিকেন লেগ পিস চিবানোর স্বভাবের জন্য 'উইজার্ডিং ওয়ার্ল্ডের সবচেয়ে বড় ঘ্যানঘ্যানে বন্ধু' ট্রফিটা দেওয়া উচিত।"
+        </div>
+        <div style="font-family:'Caveat',cursive;font-size:12px;color:var(--ink);line-height:1.7;font-style:italic;">
+          "ভাই রে ভাই, হাতের লাঠি কেড়ে নেওয়ার বাচ্চা জাদু মারছে! লজ্জা করে না তোমার?"
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--rule);padding:10px;margin-bottom:14px;background:linear-gradient(135deg,#f0e8d0,var(--paper))">
+        <div style="font-family:'Special Elite',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;color:var(--red-ink)">সম্পাদকীয় মন্তব্য</div>
+        <div style="font-family:'Caveat',cursive;font-size:12.5px;color:var(--ink);line-height:1.7;">
+          এই নির্বাচন প্রমাণ করলো যে ডার্ক লর্ড হারানো এক কথা আর নির্বাচনী বিতর্কে টিকে থাকা আরেক কথা। গোল্ডেন ট্রিওকে পরামর্শ: পরের বার মঞ্চে ওঠার আগে অন্তত কুদাব্রোর সাথে প্র্যাকটিস করে আসুন।
+        </div>
+        <div style="font-family:'Special Elite',serif;font-size:9px;margin-top:6px;color:var(--ink-light)">— সম্পাদক, The Daily Howler</div>
+      </div>
+
+      <div style="border:1px solid var(--rule);padding:10px;background:var(--paper-aged)">
+        <div style="font-family:'UnifrakturMaguntia',cursive;font-size:16px;margin-bottom:6px;text-align:center">আজকের হেডলাইন</div>
+        <div style="font-family:'Special Elite',serif;font-size:10px;line-height:2;color:var(--ink)">
+          ★ হ্যাগ্রিড মন্তব্য করতে অস্বীকৃতি<br>
+          ★ ডাম্বলডোর "আনঅ্যাভেইলেবল"<br>
+          ★ স্ন্যাপ: "আমি ওদের পড়াতে পারলাম না"<br>
+          ★ মাকড়সাটি নিরাপদ আছে
+        </div>
+      </div>
+
+      <div style="margin-top:12px;text-align:center">
+        <div style="font-family:'Caveat',cursive;font-size:32px;color:var(--ink);transform:rotate(-3deg);display:inline-block;border:2px solid var(--red-ink);padding:4px 10px;color:var(--red-ink);opacity:0.7">CHAOS!</div>
+      </div>
+
+    </div>
+
+  </div><!-- end page-body -->
+
+  <div class="page-footer">
+    <span>সর্বস্বত্ব সংরক্ষিত © The Daily Howler ২০২৬</span>
+    <span style="font-family:'UnifrakturMaguntia',cursive;font-size:16px">❧ পৃষ্ঠা ২ ❧</span>
+    <span>পরবর্তী নির্বাচন: যখন সাহস ফিরে আসবে</span>
+  </div>
+
+  <div class="stamp" style="top:80px;right:30px">সম্পূর্ণ বিপর্যয়</div>
+</div>
+
+</body>
+</html>
